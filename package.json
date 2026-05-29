@@ -1,0 +1,24 @@
+{
+  "name": "serverest-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress automation project for ServeRest frontend and API tests.",
+  "scripts": {
+    "cy:open": "node scripts/cypress.js open",
+    "cy:verify": "node scripts/cypress.js verify",
+    "cy:run": "node scripts/cypress.js run",
+    "test": "npm run cy:run"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^23.1.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.5",
+    "cypress": "15.1.0",
+    "esbuild": "^0.25.9"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.{js,mjs}",
+      "[filepath]/**/*.{js,mjs}"
+    ]
+  }
+}
